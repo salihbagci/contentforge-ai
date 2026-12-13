@@ -6,7 +6,7 @@ FleetMind, altı mobil robotun görevlerini gösteren bir depo simülasyonudur. 
 Önce ürün bilgileri, hedef kitle ve üç özellik belirlendi. Metinler yapay zekâ desteğiyle hazırlandı. Programdaki SYSTEM değişkeni yerel model talimatını, campaign.json örnek metinleri içerir. Takvim üç özellik ve on anlatım biçimiyle oluşturulur. Yerel model için yanıt şeması kontrol edilir. Bu kontrol ürün iddialarının doğruluğunu tek başına garanti etmez.
 
 ## Görsel kararlar
-Grafit gövde, limon yeşili kapak ve beton depo zeminini tarif eden bir görsel üretim komutuyla temsili robot hazırlandı. Tipografi ayrı bir katmanda eklendi. İkinci görsel görev sırasını örnekliyor. Üçüncü görselde gerçek simülasyon ekranı kullanıldı. 1080 × 1350 piksel üç PNG, ilgili Instagram metinleriyle sırayla eşleşir.
+Grafit gövde, limon yeşili kapak ve beton depo zeminini tarif eden bir görsel üretim komutuyla temsili robot hazırlandı. Tipografi ayrı bir katmanda eklendi. İkinci görsel görev sırasını örnekliyor. Üçüncü görselde gerçek simülasyon ekranı kullanıldı. 1080 × 1350 piksel üç görsel (bir WebP ve iki PNG), ilgili Instagram metinleriyle sırayla eşleşir.
 
 ## Sunum
 Hazır kampanyayı aç. Sosyal medya ve video metinlerini karşılaştır. Takvimi CSV indir. Marka adını değiştirip şablonla üret. Yerel model kuruluysa aynı girdiyi Ollama ile karşılaştır. Kamera çekimleri, ses kaydı ve video montajı bu sürümün kapsamı dışındadır.
