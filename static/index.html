@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>ContentForge AI</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong><b>✳</b> ContentForge <sup>AI 2.0</sup></strong>
+    <div>
+      <button id="theme">◐ Tema</button><button id="history">Geçmiş</button
+      ><button id="sample">Örneği aç</button><button id="save">JSON ↓</button
+      ><button id="print" class="dark">PDF / Yazdır ↗</button>
+    </div>
+  </header>
+  <main>
+    <aside>
+      <h2>Yeni kampanya</h2>
+      <form id="form">
+        <details open>
+          <summary>01　 Marka kimliği</summary>
+          <label>Marka<input name="brand" required maxlength="45" /></label>
+          <label
+            >Ürün<textarea
+              rows="3"
+              name="product"
+              required
+              minlength="5"
+              maxlength="220"
+            ></textarea>
+          </label>
+          <label
+            >Hedef kitle<textarea
+              name="audience"
+              required
+              minlength="2"
+              maxlength="110"
+            ></textarea>
+          </label>
+          <label
+            >Üç özellik<input name="f0" required maxlength="90" /><input
+              name="f1"
+              required
+              maxlength="90" /><input name="f2" required maxlength="90"
+          /></label>
+          <label
+            >Eylem çağrısı<input
+              name="cta"
+              required
+              minlength="2"
+              maxlength="90"
+          /></label>
+          <label
+            >Üslup<select name="tone">
+              <option>Profesyonel</option>
+              <option>Samimi</option>
+              <option>Merak uyandıran</option>
+            </select></label
+          >
+          <label
+            >Marka dili ve kurallar<textarea
+              name="identity"
+              maxlength="250"
+              placeholder="Kısa cümleler, teknik terimleri açıkla"
+            ></textarea>
+          </label>
+          <label
+            >Marka rengi<input type="color" name="color" value="#714bd4"
+          /></label>
+        </details>
+        <details open>
+          <summary>02　 Kaynak belge</summary>
+          <label
+            >PDF · metin tabanlı, en fazla 10 MB<input
+              id="pdf"
+              type="file"
+              accept=".pdf"
+          /></label>
+          <p id="filemsg">İsteğe bağlı</p>
+          <button type="button" id="remove" hidden>Belgeyi ayır</button>
+        </details>
+        <details open>
+          <summary>03　 Üretim ayarları</summary>
+          <label
+            >Üretim yöntemi<select id="method">
+              <option value="offline">Çevrimdışı şablon</option>
+              <option value="ollama">Yerel yapay zekâ · Ollama</option>
+            </select></label
+          >
+          <div id="check" hidden>
+            <label
+              >Model<select id="model">
+                <option>qwen3.5:9b</option>
+              </select></label
+            >
+            <label
+              >İçerik dili<select name="language">
+                <option>TR</option>
+                <option>EN</option>
+              </select></label
+            >
+            <label
+              >Yaratıcılık · <output id="temp">0.35</output
+              ><input
+                name="temperature"
+                type="range"
+                min="0"
+                max="1"
+                step=".05"
+                value=".35"
+            /></label>
+            <label
+              >Çıktı token sınırı<input
+                name="limit"
+                type="number"
+                min="512"
+                max="6144"
+                value="4096"
+            /></label>
+            <p id="modelInfo" role="status"></p>
+            <button type="button" id="refresh">Bağlantıyı kontrol et</button>
+          </div>
+        </details>
+        <button class="primary" id="go">Kampanya oluştur ↗</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </aside>
+    <article>
+      <section id="banner">
+        <div>
+          <small id="source"></small>
+          <h1 id="brand"></h1>
+          <h2 id="slogan"></h2>
+        </div>
+        <img id="hero" src="robot.png" alt="Temsili depo robotu" />
+      </section>
+      <div id="metrics"></div>
+      <nav id="tabs"></nav>
+      <div id="content"></div>
+      <div id="report"></div>
+    </article>
+  </main>
+  <dialog id="modal">
+    <div class="row">
+      <h2 id="caption"></h2>
+      <button id="close">Kapat ×</button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+  <div id="notice" hidden role="status"></div>
+  <script src="app.js?v=20"></script>
+</html>
