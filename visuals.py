@@ -1,9 +1,9 @@
 """ComfyUI local SD 1.5 workflow. Client never supplies server paths."""
 
-import httpx, secrets, time
+import httpx, secrets, time, os
 from fastapi import HTTPException, Response
 
-BASE = "http://127.0.0.1:8188"
+BASE = os.getenv("COMFYUI_BASE_URL", "http://127.0.0.1:8188").rstrip("/")
 
 
 def workflow(prompt, checkpoint):
