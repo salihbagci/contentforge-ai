@@ -18,3 +18,12 @@ Open http://127.0.0.1:8100. Keep the server local. The demo and Turkish template
 - Optional images: run ComfyUI locally on 8188 with a compatible SD 1.5 checkpoint. Choose Görsel → Görsel üret and select a checkpoint. Download the PNG before closing the window. The image is also written to ComfyUI output. It is not attached to the saved copy. The example robot is an illustration, the screen is FleetMind.
 - Data: studio.db holds extracted text, vectors and campaigns locally without encryption. Detaching a PDF only removes it from the next request. Close the server before backing up or deleting the database. JSON exports include retrieved text. Never commit personal records.
 - Tests: python -m unittest -v. External inference is mocked. Run with a real local model to assess content quality.
+
+## Optional local container
+
+```sh
+docker build -t contentforge .
+docker run --rm -p 127.0.0.1:8100:8100 -v contentforge-data:/app/data contentforge
+```
+
+Offline mode needs no model. On Docker Desktop, optional host inference can be configured with `-e OLLAMA_BASE_URL=http://host.docker.internal:11434` and `-e COMFYUI_BASE_URL=http://host.docker.internal:8188` if the host services are reachable. Do not expose those services publicly. The named volume stores unencrypted local data. `/health` reports API liveness only. Container and live inference require independent verification.
