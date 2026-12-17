@@ -154,7 +154,7 @@ def example():
 from pydantic import ValidationError
 
 MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:9b")
-API = "http://127.0.0.1:11434/api/"
+API = os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/"
 OFFLINE = "Ollama sunucusuna erişilemiyor. Mac’te Ollama uygulamasını açıp tekrar kontrol edin."
 
 
@@ -421,6 +421,11 @@ def models():
 @app.post("/image")
 def image(v: Visual):
     return visuals.render(v.prompt, v.model)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 
 app.mount("/", StaticFiles(directory=ROOT / "static", html=True))
